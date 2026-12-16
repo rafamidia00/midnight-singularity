@@ -1,0 +1,106 @@
+# Midnight Singularity 5.1 — Live Wallpapers Edition (beta 2)
+
+A wallpaper-adaptive rice and GTK control panel for the MangoWC Wayland compositor. Designed by Rafa, powered by vibe coding.
+
+> **Beta:** the original 4.x setup was developed on Fedora. This release adds multi-distro installation profiles, not a guarantee that every distribution or GPU works. No end-to-end graphical tests on other distributions have been performed.
+
+## Install / Instalação
+
+Requires Linux, Python 3.10+, a normal user with `sudo` access for package installation, and MangoWC **0.19.8 or later in the 0.19 series** with text `config.conf` configuration. The installer attempts to install MangoWC if a matching package is in your enabled repositories. It does not add repositories, compile MangoWC, or migrate TOML configurations automatically.
+
+Download `install.py` and run these commands in its directory:
+
+```bash
+chmod +x install.py
+./install.py --plan
+./install.py
+```
+
+Brazilian ABNT2 keyboard / teclado brasileiro:
+
+```bash
+./install.py --keyboard br
+```
+
+Log out and select MangoWC in your display manager. If already using MangoWC, press Super+R or log in again. KDE/GNOME and the global Bash configuration are not replaced.
+
+## Distribution profiles
+
+| Family | Package manager | Status |
+|---|---|---|
+| Fedora / Nobara | DNF | Beta; original rice developed on Fedora |
+| Arch / CachyOS / EndeavourOS | Pacman | Experimental; update your system normally before installing |
+| Debian / Ubuntu / Mint | APT | Experimental; MangoWC and newer packages may require manual installation |
+| openSUSE | Zypper | Experimental; package availability varies |
+| Other / NixOS / immutable systems | Manual | Install dependencies with your distribution's tools, then use `--skip-deps` |
+
+Package names are candidates, checked against enabled package repositories. A missing essential component aborts configuration; missing optional components can disable individual features. APT refreshes its package lists. No forced full-system upgrade, third-party repositories, or AUR installation is performed. On unsupported or immutable distributions, manual installation may require additional adaptation. The script expects `/usr/bin/python3` and a traditional user-local Mango layout.
+
+Ski is optional: on x86_64 RPM/APT systems the installer offers the official pinned v0.7.11 package with a SHA-256 check. The user must approve the download. Elsewhere, an existing Ski installation is used if detected; otherwise Super+E opens Thunar. The installer does not download arbitrary tarballs as root. The release is available from https://github.com/ilyamiro/Ski/releases/tag/v0.7.11.
+
+## Features
+
+- Adaptive wallpaper colors, carousel, GTK settings with animated black hole.
+- Waybar islands, app grid, glass effects, Foot terminal and compact Fastfetch.
+- CMatrix and Cava palette integration in the Midnight shell.
+- Native swaylock session lock with locally rendered black-hole artwork.
+- Grim/slurp screenshots, and WF-recorder/FFmpeg H.264 recording when a compatible encoder is available.
+
+## Live wallpapers (new in 5.1)
+
+Press **Super+W** and choose **+ Imagem / vídeo** (add image/video), or add a folder. Supported media includes MP4, WebM, GIF, MKV, MOV and M4V, subject to decoder support. Navigate with the arrows or scroll, press Enter to apply, and press Super+W again or Esc to close. The selected video card previews a short, muted, looping clip; neighboring video cards use a still thumbnail. Image and video thumbnails and color analysis are decoded outside the GTK UI thread. Color filters fill progressively; previews start after a 350 ms navigation pause and obsolete video decodes are cancelled. A bounded 48-thumbnail cache and 30 FPS carousel animation limit resource use. The first scan of a large library can still take time.
+
+Video playback requires [mpvpaper](https://github.com/GhostNaN/mpvpaper) and FFmpeg. The installer checks enabled package repositories for mpvpaper and offers installation if available. If unavailable, install it using your distro's supported packaging or the upstream build instructions. No external repository is enabled automatically and no AUR helper is invoked. Static wallpapers work without mpvpaper.
+
+The player uses all outputs, a muted infinite loop, best-effort hardware decoding, and mpvpaper's automatic pause option (`-p`, compositor-dependent). The first decoded frame is used to generate a consistent adaptive theme and static fallback; colors do not change on every video frame. Imported files are copied into the personal wallpaper library. Files selected from external folders must remain accessible at the original path. The selection is saved and replayed on login. If the player fails during startup or the source is missing, a static frame is used instead. To switch back, select any static image (including the generated wallpaper frame). A later player crash may require selecting the wallpaper again. See `~/.config/mango/midnight/live-wallpaper.log` for playback diagnostics.
+
+The wallpaper overlay uses GTK Layer Shell when supported, with session-scoped single-instance IPC. Without Layer Shell it falls back to a normal window, but the toggle is retained. The graphical behavior, automatic pause and GPU compatibility still need live testing. A video wallpaper may increase GPU/CPU usage and power consumption.
+
+## Keybindings
+
+| Keys | Action |
+|---|---|
+| Super+Space / Super+D | Apps |
+| Super+Enter | Terminal |
+| Super+E | Ski or Thunar |
+| Super+W | Toggle wallpaper carousel |
+| Super+S | Settings |
+| Super+L | Lock |
+| Super+V | Notifications (SwayNC required) |
+| Print / Shift+Print | Full screenshot / region |
+| Super+Ctrl+R or Ctrl+Alt+R | Start/stop recording (no audio by default) |
+| Super+R | Reload Mango (default binding) |
+
+Recording uses a regular key chord instead of the modifier-only shortcut in 4.5 to avoid accidental triggering. Recordings go in `Midnight Recordings` under the XDG Videos directory. The recorder selects the first enabled output if detected. Screencopy, H.264 support and session locking depend on compositor/driver and package versions. Always verify that locking works before leaving the machine unattended.
+
+## Monitor / keyboard
+
+Existing monitor rules are preserved; no universal 240 Hz override is applied. To opt in to the fastest advertised refresh rate at the current resolution, from an active MangoWC session with no existing monitor rules:
+
+```bash
+./install.py --skip-deps --max-refresh
+```
+
+Confirm each proposed monitor rule. This skips rotated/negative-position outputs. Use the settings panel's wdisplays button if installed. Without `--keyboard`, the existing configuration (or compositor default) is preserved. UI labels are currently mostly Portuguese; English documentation and XKB layout choice are included, not full UI localization.
+
+## Backup / rollback
+
+Each installation prints the exact restore command and saves a manifest and copies of managed files in `~/.config/mango/midnight/singularity-backups/`. Run the printed command using the downloaded installer, for example:
+
+```bash
+./install.py --restore ~/.config/mango/midnight/singularity-backups/BACKUP_NAME
+```
+
+This restores managed configuration, not system packages installed by the package manager. For a full personal backup (including wallpaper library), also archive `~/.config/mango`. Do not publish your personal archive; it may contain local file paths and private images.
+
+## Diagnostics
+
+- `./install.py --help` — options
+- `./install.py --plan` — read-only package/distro plan
+- `./install.py --skip-deps` — use manually installed dependencies
+- `./install.py --no-ski` — skip the optional external download
+- `~/.config/mango/midnight/waybar.log`, `singularity-launch.log`, `recording.log`, `singularity-lock.log` — troubleshooting
+
+Targeted tests cover syntax, mock distro selection, mock Foot parser and monitor discovery, simulated installation/reinstallation/rollback with temporary config paths, real FFmpeg frame extraction when available, video/image state switching, mocked renderer startup/fallback, and Unix socket toggle. Actual package transactions, graphics, locking, and recording have not been tested here. Report the distro, Mango version, relevant sanitized logs, and reproduction steps when filing an issue.
+
+Upstream components retain their own licenses. Choose a license for this project before publishing if you want to grant redistribution rights; no third-party binaries are bundled.
