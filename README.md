@@ -1,7 +1,7 @@
 [README.md](https://github.com/user-attachments/files/36467547/README.md)
 # midnight-singularity
 A wallpaper-adaptive MangoWC rice with glass effects, animated black holes, dynamic themes and a multi-distro installer. Powered by vibe coding.
-# Midnight Singularity 5.0 — Universal Edition (beta 1)
+# 5.1 — Live Wallpapers Edition (beta 2)
 
 A wallpaper-adaptive rice and GTK control panel for the MangoWC Wayland compositor. Designed by Rafa, powered by vibe coding.
 
@@ -49,7 +49,7 @@ Ski is optional: on x86_64 RPM/APT systems the installer offers the official pin
 - Native swaylock session lock with locally rendered black-hole artwork.
 - Grim/slurp screenshots, and WF-recorder/FFmpeg H.264 recording when a compatible encoder is available.
 
-## Dependency
+## Dependencies
 ### Fedora dependency notice
 
 The `mmsg` utility is required by Midnight Singularity.
