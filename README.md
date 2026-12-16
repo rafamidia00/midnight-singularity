@@ -112,6 +112,17 @@ This restores managed configuration, not system packages installed by the packag
 Targeted tests cover syntax, mock distro selection, mock Foot parser and monitor discovery, simulated installation/reinstallation/rollback with temporary config paths. Actual package transactions, graphics, locking, and recording have not been tested here. Report the distro, Mango version, relevant sanitized logs, and reproduction steps when filing an issue.
 
 Upstream components retain their own licenses. Choose a license for this project before publishing if you want to grant redistribution rights; no third-party binaries are bundled.
+
+## What's new in 5.1 Beta 2
+
+- Animated wallpapers powered by mpvpaper.
+- Adaptive color themes generated from video frames.
+- Improved wallpaper carousel performance.
+- Asynchronous color filtering and thumbnail caching.
+- Super+W toggles the wallpaper selector.
+- Fixed duplicate wallpaper selector instances.
+- Reduced stuttering during fast navigation.
+
 ## Screenshots
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/753c6bc0-cd66-4470-b272-d19d094b61f9" />
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/386ef249-e32d-4a50-bf9f-e2d2052def46" />
