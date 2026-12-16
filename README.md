@@ -49,6 +49,21 @@ Ski is optional: on x86_64 RPM/APT systems the installer offers the official pin
 - Native swaylock session lock with locally rendered black-hole artwork.
 - Grim/slurp screenshots, and WF-recorder/FFmpeg H.264 recording when a compatible encoder is available.
 
+## Dependency
+### Fedora dependency notice
+
+The `mmsg` utility is required by Midnight Singularity.
+
+If the installer reports a missing `mmsg` dependency, run:
+
+```bash
+sudo dnf install mango-contrib
+```
+
+Then run the installer again.
+
+This dependency will be included automatically in the next release.
+
 ## Keybindings
 
 | Keys | Action |
