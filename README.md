@@ -10,9 +10,10 @@ A wallpaper-adaptive rice and GTK control panel for the MangoWC Wayland composit
 
 ## Screenshots
 
-<img width="1920" height="1080" alt="Midnight Singularity desktop screenshot" src="https://github.com/user-attachments/assets/753c6bc0-cd66-4470-b272-d19d094b61f9" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/31a2de3a-f62a-40cc-afaf-1f3710310f7f" />
 
-<img width="1920" height="1080" alt="Midnight Singularity wallpaper carousel screenshot" src="https://github.com/user-attachments/assets/386ef249-e32d-4a50-bf9f-e2d2052def46" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1b3d343d-5e9f-405c-a6f8-0c7879b4d3fe" />
+
 
 ## What's new in 5.2 Beta 2
 
